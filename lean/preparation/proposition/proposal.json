@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer obtained by reversing the digits of the usual binary expansion of $n$, with $a(0)=0$.",
+      "id": "binary-reversal",
+      "lean_fragment": "  let rev : ℕ → ℕ :=\n    Nat.binaryRec 0 fun bit n previous =>\n      if bit then if n = 0 then 1 else previous + 2 ^ (Nat.log 2 n + 1) else previous",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Inputs and sequence values are nonnegative integers. Define $w$ by Heinz’s recurrence\n$$w(0)=0,\\qquad w(2m)=w(m),\\qquad w(2m+1)=w(m)+m+1\\quad(m\\ge 0).$$",
+      "id": "position-recurrence",
+      "lean_fragment": "  let w : ℕ → ℕ :=\n    Nat.binaryRec 0 (fun bit n previous => if bit then previous + n + 1 else previous)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n>0$, $s(n)=n-2^{\\lfloor\\log_2 n\\rfloor}$ removes the leading binary digit. Set $s(0)=0$.",
+      "id": "leading-bit-remainder",
+      "lean_fragment": "  let stripTop (n : ℕ) : ℕ := n - 2 ^ Nat.log 2 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every positive integer $n$ satisfies Yanev’s identity\n$$a(n)=2w(n)-2w(s(n))-1.$$\nIn additive form the identity reads\n$$a(n)+2w(s(n))+1=2w(n).$$",
+      "id": "positive-identity",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n → rev n + 2 * w (stripTop n) + 1 = 2 * w n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b99e92976c6841a726fe9acb8fe88107317f0c3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target uses Heinz’s recurrence, the leading-bit remainder, and usual binary digit reversal to state the identity for every positive natural number. Its additive form expresses the source equality using only natural addition and multiplication in the conclusion.",
+      "credit": "Velin Yanev proposed the conjecture in OEIS A030101 on September 12, 2017. David W. Wilson authored the entry. Ralf Stephan contributed a reversal recurrence. Alois P. Heinz contributed the A264596 recurrence. Trureturing’s Blueprint Theorem 1.4 records the complete Lean proof.",
+      "motivation": "The conjecture links reversal of the usual binary expansion with lexicographic positions read from the least significant bit. The two positions are evaluated at the original input and at its remainder after the leading bit is removed.",
+      "statement": "Let $a(n)$ be the integer obtained by reversing the digits of the usual binary expansion of $n$, with $a(0)=0$. Let $w$ be OEIS A264596 and $s$ be OEIS A053645. Prove that every positive integer $n$ satisfies Yanev’s identity\n$$a(n)=2w(n)-2w(s(n))-1.$$\nIn additive form the identity reads\n$$a(n)+2w(s(n))+1=2w(n).$$",
+      "title": "Yanev’s position identity for binary digit reversal"
+    },
+    "zh": {
+      "contribution": "Lean 目标用 Heinz 的递推定义位置数列，并以去掉最高位所得的余数和通常的二进制数字反转陈述恒等式。结论覆盖所有正自然数，并用自然数加法和乘法表达原等式。",
+      "credit": "Velin Yanev 于 2017 年 9 月 12 日在 OEIS A030101 提出该猜想。David W. Wilson 是条目作者。Ralf Stephan 给出了反转递推。Alois P. Heinz 给出了 A264596 的递推。Trureturing 的 Blueprint 定理 1.4 登记了完整的 Lean 证明。",
+      "motivation": "这项猜想把通常二进制展开的数字反转与最低位优先的字典序位置联系起来。两次取值分别对应原输入和去掉最高位后所得的整数。",
+      "statement": "设 $a(n)$ 为将 $n$ 的通常二进制表示中的数字按逆序排列后得到的整数，并令 $a(0)=0$。记 OEIS A264596 为 $w$，OEIS A053645 为 $s$。证明每个正整数 $n$ 都满足 Yanev 的恒等式\n$$a(n)=2w(n)-2w(s(n))-1.$$\n等价的加法形式为\n$$a(n)+2w(s(n))+1=2w(n).$$",
+      "title": "Yanev 的二进制数字反转位置恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213550-DB2B-YanevBinaryReversalPositionIdentity",
+  "review_scope": {
+    "boundary_cases": "At zero the digit reversal, position, and leading-bit remainder each have value zero. The conjecture begins at one. At a positive power of two the leading-bit remainder is zero, so the position recurrence supplies its zero value.",
+    "correspondence": {
+      "conclusion": "The digit reversal plus twice the position at the leading-bit remainder plus one equals twice the position at the original input. This retains the two coefficients and the constant in the source equality.",
+      "correspondence": "The source uses ordinary subtraction. Moving its two subtracted quantities to the left gives the frozen additive equality. Embedding the natural values in the integers recovers the written subtraction equality.",
+      "definitions": "The binary recursors encode the Heinz recurrence and ordinary digit reversal. The third definition subtracts the greatest power of two at most a positive input and extends that operation to zero.",
+      "hypotheses": "The unique variable in the theorem is a natural number with lower bound one. The nonnegative half-index in Heinz’s recurrence belongs to the definition and introduces no further hypothesis.",
+      "reviewer": "site-review-tJIP-tOcTJ54UfHWRBmpuN1tB8tkqqEoPs5y_ZpgApg",
+      "scope": "The statement covers the entire positive-input conjecture in A030101. The separate A264596 conjecture recorded in the dossier and the linked entries’ other observations fall outside the quantified identity.",
+      "source_statement": "The conjecture signed by Velin Yanev in the FORMULA section of A030101 on September 12, 2017 gives the digit reversal at each positive input as twice the position at that input less twice the position at its leading-bit remainder and less one."
+    },
+    "dependencies": "The frozen file imports the Mathlib natural logarithm module. The local definitions use the natural binary recursor and natural arithmetic. No conjecture or assertion about the three local functions is assumed.",
+    "domains": "The variable, the three named sequence values, and the recursive half-index are natural numbers. The logarithm with base two is taken at positive indices wherever its floor interpretation is used.",
+    "nonvacuity": "The least input is one, where the reversal and position are both one and the leading-bit remainder is zero. Both sides of the additive equality then equal two.",
+    "preparer": "site-publication-8b99e92976c6841a726fe9acb8fe88107317f0c3",
+    "reviewer": "site-review-tJIP-tOcTJ54UfHWRBmpuN1tB8tkqqEoPs5y_ZpgApg",
+    "source_sha256": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e",
+    "target_digest": "ec8ff9222bde731ba34d294123b06f69d119a5e05876d7454540b002c2b18b20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Velin Yanev"
+    ],
+    "locator": "OEIS A030101, FORMULA, conjecture by Velin Yanev dated September 12, 2017",
+    "path": "README.md",
+    "prior_credit": "David W. Wilson authored A030101. Ralf Stephan contributed the binary reversal recurrence and Alois P. Heinz contributed the recurrence for A264596. The fixed Trureturing result proves Yanev’s conjecture by binary induction.",
+    "revision": "8b99e92976c6841a726fe9acb8fe88107317f0c3",
+    "sha256": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e"
+  },
+  "source_digest": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e",
+  "sources": {
+    "README.md": {
+      "sha256": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Log\n\ndef wishpool_target_prop : Prop :=\n  let w : ℕ → ℕ :=\n    Nat.binaryRec 0 (fun bit n previous => if bit then previous + n + 1 else previous)\n  let stripTop (n : ℕ) : ℕ := n - 2 ^ Nat.log 2 n\n  let rev : ℕ → ℕ :=\n    Nat.binaryRec 0 fun bit n previous =>\n      if bit then if n = 0 then 1 else previous + 2 ^ (Nat.log 2 n + 1) else previous\n  ∀ n : ℕ, 1 ≤ n → rev n + 2 * w (stripTop n) + 1 = 2 * w n\n",
+    "state": "preparing",
+    "target_digest": "ec8ff9222bde731ba34d294123b06f69d119a5e05876d7454540b002c2b18b20"
+  },
+  "target_id": "proposition"
+}
