@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-213550-DB2B-YanevBinaryReversalPositionIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer obtained by reversing the digits of the usual binary expansion of $n$, with $a(0)=0$. Let $w$ be OEIS A264596 and $s$ be OEIS A053645. Prove that every positive integer $n$ satisfies Yanev’s identity\n$$a(n)=2w(n)-2w(s(n))-1.$$\nIn additive form the identity reads\n$$a(n)+2w(s(n))+1=2w(n).$$",
+          "title": "Yanev’s position identity for binary digit reversal",
+          "value": "The identity expresses binary digit reversal through the least-significant-bit-first lexicographic position sequence at a positive integer and at the integer obtained by removing its leading binary digit."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为将 $n$ 的通常二进制表示中的数字按逆序排列后得到的整数，并令 $a(0)=0$。记 OEIS A264596 为 $w$，OEIS A053645 为 $s$。证明每个正整数 $n$ 都满足 Yanev 的恒等式\n$$a(n)=2w(n)-2w(s(n))-1.$$\n等价的加法形式为\n$$a(n)+2w(s(n))+1=2w(n).$$",
+          "title": "Yanev 的二进制数字反转位置恒等式",
+          "value": "该恒等式用最低位优先的字典序位置数列表达二进制数字反转。两次取值分别对应原正整数和去掉二进制最高位后的整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Velin Yanev"
+        ],
+        "locator": "OEIS A030101, FORMULA, conjecture by Velin Yanev dated September 12, 2017",
+        "path": "README.md",
+        "prior_credit": "David W. Wilson authored A030101. Ralf Stephan contributed the binary reversal recurrence and Alois P. Heinz contributed the recurrence for A264596. The fixed Trureturing result proves Yanev’s conjecture by binary induction.",
+        "revision": "8b99e92976c6841a726fe9acb8fe88107317f0c3",
+        "sha256": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e"
+      },
+      "state": "preparing",
+      "target_digest": "ec8ff9222bde731ba34d294123b06f69d119a5e05876d7454540b002c2b18b20"
+    }
+  }
 }
