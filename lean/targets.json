@@ -24,6 +24,30 @@
           "value": "该恒等式用最低位优先的字典序位置数列表达二进制数字反转。两次取值分别对应原正整数和去掉二进制最高位后的整数。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the digit reversal, position, and leading-bit remainder each have value zero. The conjecture begins at one. At a positive power of two the leading-bit remainder is zero, so the position recurrence supplies its zero value.",
+        "correspondence": {
+          "conclusion": "The digit reversal plus twice the position at the leading-bit remainder plus one equals twice the position at the original input. This retains the two coefficients and the constant in the source equality.",
+          "correspondence": "The source uses ordinary subtraction. Moving its two subtracted quantities to the left gives the frozen additive equality. Embedding the natural values in the integers recovers the written subtraction equality.",
+          "definitions": "The binary recursors encode the Heinz recurrence and ordinary digit reversal. The third definition subtracts the greatest power of two at most a positive input and extends that operation to zero.",
+          "hypotheses": "The unique variable in the theorem is a natural number with lower bound one. The nonnegative half-index in Heinz’s recurrence belongs to the definition and introduces no further hypothesis.",
+          "reviewer": "site-review-tJIP-tOcTJ54UfHWRBmpuN1tB8tkqqEoPs5y_ZpgApg",
+          "scope": "The statement covers the entire positive-input conjecture in A030101. The separate A264596 conjecture recorded in the dossier and the linked entries’ other observations fall outside the quantified identity.",
+          "source_statement": "The conjecture signed by Velin Yanev in the FORMULA section of A030101 on September 12, 2017 gives the digit reversal at each positive input as twice the position at that input less twice the position at its leading-bit remainder and less one."
+        },
+        "dependencies": "The frozen file imports the Mathlib natural logarithm module. The local definitions use the natural binary recursor and natural arithmetic. No conjecture or assertion about the three local functions is assumed.",
+        "domains": "The variable, the three named sequence values, and the recursive half-index are natural numbers. The logarithm with base two is taken at positive indices wherever its floor interpretation is used.",
+        "evidence": {
+          "audit_sha256": "e083db6306c6e105c84c5aec25b98792a192d81ac6a9c6cec1856610e67de725",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ccdfa6b693c0497758511e61a72b8d0b1c1cefb4df24630452310dca66773988"
+        },
+        "nonvacuity": "The least input is one, where the reversal and position are both one and the leading-bit remainder is zero. Both sides of the additive equality then equal two.",
+        "preparer": "site-publication-8b99e92976c6841a726fe9acb8fe88107317f0c3",
+        "reviewer": "site-review-tJIP-tOcTJ54UfHWRBmpuN1tB8tkqqEoPs5y_ZpgApg",
+        "source_sha256": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e",
+        "target_digest": "ec8ff9222bde731ba34d294123b06f69d119a5e05876d7454540b002c2b18b20"
+      },
       "source": {
         "authors": [
           "Velin Yanev"
@@ -34,7 +58,7 @@
         "revision": "8b99e92976c6841a726fe9acb8fe88107317f0c3",
         "sha256": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec8ff9222bde731ba34d294123b06f69d119a5e05876d7454540b002c2b18b20"
     }
   }

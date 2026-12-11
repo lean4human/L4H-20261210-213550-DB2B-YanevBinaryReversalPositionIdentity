@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base value is zero, matching the first documented A030101 value. The odd step at zero half-index returns one, matching the next documented value.",
+      "clause": "binary-reversal",
+      "conclusion": "The locally defined reversal returns the integer represented by the original binary digits in reverse order, with initial zero digits having no effect on the value.",
+      "definitions": "At each binary step the recursor removes the low bit. A zero low bit preserves the reversed prefix. An odd step with positive half-index adds a one at the high end of the reversed word.",
+      "dependencies": "The implementation uses the natural binary recursor, a zero test, and the base-two natural logarithm for the length of the positive half-index.",
+      "hypotheses": "The interpretation uses the usual binary expansion of a natural number with no fixed width. The negative integers are outside the stated domain.",
+      "nonvacuity": "The positive input six has binary digits one, one, zero. Reading those digits in reverse order yields the integer three, the A030101 value at six.",
+      "quantifiers": "The sequence definition applies to every natural input. The theorem evaluates the reversal only at a positive input.",
+      "scope_and_credit": "The sequence name and initial values are from David W. Wilson’s A030101. Ralf Stephan contributed a reversal recurrence. The sequence data fix the base cases despite the printed opening term of that recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base value is zero. Applying the odd recurrence at half-index zero gives one at input one. The even recurrence at half-index zero is consistent with the base.",
+      "clause": "position-recurrence",
+      "conclusion": "Both branches and the initial value agree with the A264596 recurrence attributed to Alois P. Heinz in the fixed dossier.",
+      "definitions": "The local position sequence starts at zero, retains the previous value in the even branch, and in the odd branch adds the half-index followed by one.",
+      "dependencies": "The local definition uses the natural binary recursor with zero and a callback that inspects the low bit. It has no assumption about the final identity.",
+      "hypotheses": "The recurrence assumes a natural half-index only. Its zero value is available when the original input has no lower bits after removal of the leading bit.",
+      "nonvacuity": "At half-index one the recurrence gives position one at input two and position three at input three, exercising both recursor branches.",
+      "quantifiers": "The even and odd recurrence clauses range over every nonnegative half-index. Binary recursion defines a total natural-valued sequence.",
+      "scope_and_credit": "Alois P. Heinz supplied this recurrence on November 19, 2015 as recorded in the dossier. Yanev’s A030101 conjecture explicitly names A264596 for the position sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one and the other positive powers of two, removal yields zero. At zero, the frozen natural subtraction also returns the separately stated zero value.",
+      "clause": "leading-bit-remainder",
+      "conclusion": "Subtracting the leading power deletes the most significant one and leaves all lower binary digits unchanged. Natural subtraction agrees with ordinary subtraction here.",
+      "definitions": "The base-two natural logarithm of a positive input is the floor of the real base-two logarithm. Raising two to it produces the greatest power of two at most the input.",
+      "dependencies": "The expression uses Mathlib’s natural logarithm at base two, a natural power, and natural subtraction. The ordinary logarithm interpretation is restricted to positive inputs.",
+      "hypotheses": "Positivity is exactly the domain needed for the manuscript’s floor-log expression. The leading power is within the input on that domain.",
+      "nonvacuity": "At input six the leading power is four and the remainder is two. This is a positive input whose lower digits include a one.",
+      "quantifiers": "For every positive natural input the formula yields the remainder after removing the leading binary digit. Zero is given a separate totalized value.",
+      "scope_and_credit": "The original A030101 conjecture uses OEIS A053645. Its Name and defining formula are transcribed in the fixed dossier, and the pinned A030101 link shows the same meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source excludes input zero. The target includes input one and every higher power of two, where the remainder is zero and the zero position value applies.",
+      "clause": "positive-identity",
+      "conclusion": "Moving twice the position at the remainder and the unit constant to the left gives the Lean equality. Interpreting its natural values as integers gives the reverse rewrite without truncated subtraction.",
+      "definitions": "The reversal is A030101, the position sequence is A264596, and the leading-bit remainder is A053645. Their arguments match both occurrences in the source and the Lean conclusion.",
+      "dependencies": "The theorem depends on the three transparent local definitions, the natural domain, and arithmetic. The pinned Trureturing declaration has exactly the same premise and equality.",
+      "hypotheses": "Positivity of the main input is the sole premise. The remainder can be zero, and there is no assumption about parity, bit length, or size beyond positivity.",
+      "nonvacuity": "At input one the reversal and position each equal one. The remainder is zero and its position is zero, so the additive equality has both sides equal to two.",
+      "quantifiers": "The source says every positive input through its condition on the index. The frozen universal quantifier ranges over naturals and imposes the equivalent lower bound one.",
+      "scope_and_credit": "This is Velin Yanev’s A030101 conjecture dated September 12, 2017. Trureturing’s Blueprint Theorem 1.4 records the proof for the full conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ccdfa6b693c0497758511e61a72b8d0b1c1cefb4df24630452310dca66773988",
+  "repository": "lean4human/L4H-20261210-213550-DB2B-YanevBinaryReversalPositionIdentity",
+  "reviewer_operation": "site-review-tJIP-tOcTJ54UfHWRBmpuN1tB8tkqqEoPs5y_ZpgApg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source excerpt contains one universal conjecture signed by Velin Yanev in A030101. All three sequences in that excerpt are accounted for by the frozen manuscript and the three local Lean definitions. The Lean theorem restricts the input to the same positive indices and includes the entire equality, with ordinary subtraction replaced by the equivalent additive form. The lower-end sequence values support all required evaluations, including a remainder of zero. The separate conjecture noted in the dossier has its own source entry.",
+  "source_digest": "358b780c28f046469e96ad55875910c6075adea1495256f2fb05e41cd1fbff6e",
+  "target_id": "proposition"
+}
